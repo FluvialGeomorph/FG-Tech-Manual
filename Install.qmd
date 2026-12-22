@@ -20,8 +20,9 @@ Here is a summary of the software that must be installed to use the FluvialGeomo
 
 * Ensure that `R` is installed. 
 * `R` version 4.x or greater is recommended. 
-* Ensure that `RTools` is installed. You will need either  [`RTools35`](https://cran.r-project.org/bin/windows/Rtools/history.html) for `R` v3.5.x or [`RTools40`](https://cran.r-project.org/bin/windows/Rtools/) for `R` v4.x. `RTools` is required for compiling `R` packages from source. It is highly recommended, but not strictly required. 
-* Ensure that your `RTools` installation is on the system `PATH` (i.e., open a command prompt window, use the `path` command). If not, set your user environment `PATH` variable to the appropriate (depending on the `R` major version) `RTools` `bin` directory (e.g., `C:\Rtools\bin`, `C:\rtools40\usr\bin`). 
+* Install the Rtools toolchain compatible with the selected R version **when a required source package needs native compilation or external build commands**. Use the current [CRAN Rtools compatibility table and installation instructions](https://cran.r-project.org/bin/windows/Rtools/); Rtools40 is not the toolchain for every R 4.x release.
+* Follow the selected toolchain's setup instructions rather than adding historical Rtools directories to `PATH`. Compatible Windows binary packages do not require local compilation. A source package containing only R code/data can also install without Rtools when its dependencies and install steps need no external build tools. See [R package installation guidance](https://cran.r-project.org/doc/manuals/r-release/R-admin.html#Installing-packages).
+* The current toolbox source installation can still require Rtools. The accepted direction is compatible binaries first, source fallback only where needed with the required tools, and actionable failure otherwise. Manual backend binary preparation and consumer qualification remain pending; this documentation does not claim that binary-first deployment has shipped. Follow the actual toolbox release's installation instructions. This Windows workstation optimization does not change Linux Shiny deployment.
 
 ## Install `RStudio`
 `Rstudio` is an Integrated Development Environment (IDE) for `R` that streamlines development and troubleshooting. 
@@ -29,7 +30,7 @@ Here is a summary of the software that must be installed to use the FluvialGeomo
 * Ensure that `Rstudio` is installed.
 * `RStudio` version 1.4 or greater is recommended. 
 * `RStudio` is recommended, but not strictly required. 
-* Update your currently installed `R` packages to the latest version. On the `RStudio` tools menu, select "Check for Package Updates...". Click the "Select All" button and click the "Install Updates" button. 
+* Use package versions qualified for the supported toolbox release and the organization's approved R environment. Follow the toolbox installation/update tool; avoid a blanket update of a production library as an installation troubleshooting step.
 * If asked to compile packages from source, select "Yes" if you installed `RTools`. 
 
 

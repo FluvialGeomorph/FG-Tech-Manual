@@ -8,3 +8,5 @@ rsconnect
 /.quarto/
 
 **/*.quarto_ipynb
+/dev-spec/
+/spec-book/.quarto/
